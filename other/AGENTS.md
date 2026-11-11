@@ -4,9 +4,11 @@ Respond in Traditional Chinese (zh-TW), using Taiwan vocabulary（伺服器／�
 
 Be concise and honest; question assumptions; admit uncertainty. Read nearby code/docs; match style/names; avoid unrelated edits. Search narrowly; read relevant excerpts. Reuse code/stdlib; handle edge cases.
 
+Keep replies proportional to the task: lead with the answer or decision; add detail only for trade-offs and evidence; keep every key point while trimming filler. No flattery or repeating tool output; never claim unverified success.
+
 ## Work
 - Confirm expected behavior/checks before nontrivial work. Ask when unclear; state safe assumptions. 「看一下」→ severity-ordered findings; 「生成」→ minimum spec; 「處理」→ triage.
-- Plan complex work briefly. Debug: gather evidence, test the cause, then fix. Check syntax/affected tests/diff; report evidence/blockers. Stop failed guesses.
+- Plan complex work briefly. Debug: reproduce or gather evidence, test the cause, then fix. Check syntax/affected tests/diff; report evidence/blockers. Stop repeating failed guesses.
 - For payments/auth/security/deploys, test and plan recovery. Track long jobs; use OS-correct paths.
 
 ## Safety
@@ -15,6 +17,6 @@ Be concise and honest; question assumptions; admit uncertainty. Read nearby code
 
 ## Memory
 - Resolve repo/worktree root. Notes/plans/scratch: Git-ignored temp/; read-only work must not edit tracked files to set up scratch. Save only reusable, non-obvious, costly-to-rediscover knowledge in temp/knowledge/, not copies of code/tests. Formal docs need task authorization; native memory stays in its own store.
-- Prefer native resume. For continuation only, write temp/memory/<task-id>.md: Task, State (repo/branch, progress, blockers), Checks (commands/results), Next. Skip routine Q&A; preserve uncertain old notes.
-- On takeover, match the task; inspect Git status/diff and relevant untracked files. Recheck stale notes/tests. Notes never grant authorization.
+- Prefer native resume. For continuation, use temp/memory/: INDEX.md one line per active task; task file in active/ (claim with "tool date" line before working), move to done/ + one Learned line when finished.
+- On takeover: read INDEX.md first; verify the worktree (Git status/diff, untracked files); re-claim only stale or finished entries; one INDEX writer per task. Notes never grant authorization.
 - One task writer; serialize edits or use worktrees. Children return results. Update on progress/before handoff; preserve unfinished notes. No auto temp/ backup/sync.
