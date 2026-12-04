@@ -1,33 +1,35 @@
 # Coding Agent Configuration
 
-**自用** Codex、DeepAI、OpenCode V2、FreeBuff、Hermes prompt 設定；以簡短規則統一工作方式，供不同工具及模型使用。
+**自用** 讓 AI Agent 如 Codex、Hermes、OpenCode 等工具自動安裝設定；以簡短規則統一工作方式加載使用。
 
-## 功能
+## 架構
 
-- **風格**：繁中台灣用語；結論先行，說明取捨與證據，長度隨任務比例。
-- **流程**：釐清 → 執行 → 驗證 → 回報；重用、最小修改、相關測試。
-- **安全**：依工具原生權限執法、保護秘密；續作筆記見下節。
+- **`core/AGENTS.md`** — 純 Shared Core 行為規則，任何工具可直接掛載的本文。
+- **`core/canonical.md`** — 能力條件規則、workflow-plus Skill 本體、安裝前自我評估
+  （第 0 步自我識別 → adopt/adapt/skip）、未知工具發現程序與維護規則。純機制，不限定工具。
+- **`core/known-agents.md`** — 已知工具的**資料快取**（訊號範例、條件命中實例、
+  已驗證目的地、未驗證項）；僅供查證，更新需經差異提案迴路（使用者確認）。
 
-## 安裝
+各工具的目的地檔由 agent 依 canonical 組裝產生：Shared Core ＋「能力條件規則」中
+條件命中的規則（工具與版本先經第 0 步自我識別，不寫死任何工具）。
+安裝到該工具的固定路徑。各家工具（Codex／OpenCode／DeepAI 等）只認固定檔名與路徑，
+不能直接載 canonical，也未驗證 include/symlink（Windows symlink 需開發者模式），
+故採「安裝時組裝」而非引用。
 
-| 來源 | 目的地 |
-| --- | --- |
-| `codex/AGENTS.md` | `~/.codex/AGENTS.md` |
-| `codex/skills/workflow-plus/` | `~/.codex/skills/workflow-plus/`（`$CODEX_HOME/skills`；舊 host 若用 `~/.agents/skills/` 保留可載入者） |
-| `opencode/AGENTS.md` | `~/.config/opencode/AGENTS.md` |
-| `freebuff/.AGENTS.md` | `~/.AGENTS.md`（Freebuff 保證載入專案內 `AGENTS.md`，全域路徑依版本確認） |
-| `deepai/AGENTS.md` | `$PI_CODING_AGENT_DIR/AGENTS.md`（DeepAI Code 為 `~/.deepai-code/userdata/deepai/pi/deepai/AGENTS.md`；亦可在 Settings 貼入） |
-| `deepai/skills/workflow-plus/` | `$PI_CODING_AGENT_DIR/skills/workflow-plus/`（同上的 DeepAI Code agent 目錄） |
-| `hermes/SOUL.md` | `$HERMES_HOME/SOUL.md` |
-| `hermes/skills/workflow-plus/` | `$HERMES_HOME/skills/workflow-plus/` |
+風格：繁中台灣用語；結論先行，說明取捨與證據，長度隨任務比例。
+流程：釐清 → 執行 → 驗證 → 回報；安全：原生權限優先、保護秘密；續作筆記見下節。
 
-- `other/AGENTS.md` 供其他工具使用，目的地依該工具規定。
-- Hermes 的 HERMES_HOME 使用實際資料目錄（Windows 常見 `%LOCALAPPDATA%\hermes`）；在 config.yaml 啟用 skill：
+## 安裝（由 AI agent 執行）
 
-```yaml
-skills:
-  auto_load: [workflow-plus]
-```
+Canonical 內含「自我識別（第 0 步）」與「安裝前自我評估」：agent 先確認自身工具名、
+版本與偵測依據（版本無法驗證時保守判定為 skip），再依 adopt／adapt／skip 判定每個候選項目——
+工具已有內建等效功能（native memory、plan mode、sandbox、subagent、secret 管理等）
+時只補差集、不得重複載入；依賴不存在的指令就略過；安裝後產出報告。
+
+| 組裝來源 | 目的地 | Manual 觸發 |
+| --- | --- | --- |
+
+已驗證的目的地快取見 **`core/known-agents.md`**（含 Hermes 的 config.yaml `auto_load` 範例與未驗證項清單）；未列出的工具依 canonical 的「未知工具發現程序」。
 
 ## 記憶
 
